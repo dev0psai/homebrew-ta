@@ -35,9 +35,9 @@ class Ta < Formula
   end
 
   test do
-    # "ta X.Y.Z" since the rename (0.8.75), "tim-agent X.Y.Z" before.
-    assert_match(/^(ta|tim-agent) #{Regexp.escape(version.to_s)}$/, shell_output("#{bin}/tim-agent --version").strip)
+    # "ta X.Y.Z" (0.8.77-0.8.80 print "tim-agent X.Y.Z").
     assert_match(/^(ta|tim-agent) #{Regexp.escape(version.to_s)}$/, shell_output("#{bin}/ta --version").strip)
     assert_predicate bin/"ta", :executable?
+    refute_path_exists bin/"tim-agent" if version >= Version.new("0.9.0")
   end
 end
