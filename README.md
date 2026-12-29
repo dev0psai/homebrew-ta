@@ -1,6 +1,6 @@
 # homebrew-ta
 
-ta (formerly tim-agent): a coding agent for the terminal, built on pi's core packages.
+ta (formerly tim-agent): a coding agent for the terminal.
 
 **macOS / Linux (Homebrew):**
 
