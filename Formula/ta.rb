@@ -20,6 +20,9 @@ class Ta < Formula
     pkg = %w[ta tim-agent].map { |n| libexec/"node_modules"/n }.find { |d| (d/"package.json").exist? }
     odie "npm did not install the package" unless pkg
     cd(pkg) { system "npm", "ci", "--omit=dev", "--ignore-scripts", "--no-fund", "--no-audit" } if (pkg/"npm-shrinkwrap.json").exist?
+    # ta 0.8.77-0.8.80 look for their own update at node_modules/tim-agent: point that name at the
+    # package too, so /update from a tab on those versions finds the new keg.
+    ln_s pkg.basename, libexec/"node_modules/tim-agent" unless (libexec/"node_modules/tim-agent").exist?
     cli = pkg/"dist/cli.js"
     chmod 0755, cli
     # One tiny launcher per command, on Homebrew's node. Same node flag as the CLI's own shebang
