@@ -1,3 +1,5 @@
+<img src="img/ta-icon.png" width="80" align="right" alt="ta icon">
+
 # homebrew-ta
 
 ta (formerly tim-agent): a coding agent for the terminal.
