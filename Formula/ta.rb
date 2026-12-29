@@ -3,7 +3,7 @@
 class Ta < Formula
   desc "Coding agent for the terminal: small requests, any provider, extensions"
   homepage "https://github.com/dev0psai/homebrew-ta"
-  url "https://raw.githubusercontent.com/dev0psai/homebrew-ta/main/ta-0.8.83.tgz"
+  url "https://github.com/dev0psai/ta/releases/download/v0.8.83/ta-0.8.83.tgz"
   sha256 "23c9711635ae4bf0ff239b8e760b1dac2f9e23958b76e2b4f0760eddd39b34ff"
   license "MIT"
 
