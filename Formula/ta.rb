@@ -25,15 +25,13 @@ class Ta < Formula
     ln_s pkg.basename, libexec/"node_modules/tim-agent" unless (libexec/"node_modules/tim-agent").exist?
     cli = pkg/"dist/cli.js"
     chmod 0755, cli
-    # One tiny launcher per command, on Homebrew's node. Same node flag as the CLI's own shebang
-    # (a smaller young generation: less memory per tab).
-    %w[ta tim-agent].each do |cmd|
-      (bin/cmd).write <<~SH
-        #!/bin/bash
-        exec "#{Formula["node"].opt_bin}/node" --max-semi-space-size=1 "#{cli}" "$@"
-      SH
-      chmod 0755, bin/cmd
-    end
+    # One tiny launcher, on Homebrew's node. Same node flag as the CLI's own shebang (a smaller
+    # young generation: less memory per tab).
+    (bin/"ta").write <<~SH
+      #!/bin/bash
+      exec "#{Formula["node"].opt_bin}/node" --max-semi-space-size=1 "#{cli}" "$@"
+    SH
+    chmod 0755, bin/"ta"
   end
 
   test do
