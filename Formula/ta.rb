@@ -3,8 +3,8 @@
 class Ta < Formula
   desc "Coding agent for the terminal: small requests, any provider, extensions"
   homepage "https://github.com/dev0psai/ta"
-  url "https://github.com/dev0psai/ta/releases/download/v0.9.30/ta-0.9.30.tgz"
-  sha256 "73960a775ec957e1c4e7b99674d465a09db5e79251ccd49c4cba41d44ebad027"
+  url "https://github.com/dev0psai/ta/releases/download/v0.9.31/ta-0.9.31.tgz"
+  sha256 "f31de2169411527acf50c1197cfdf36c463511e65ffcff2a9285375845e276c2"
   license "MIT"
 
   depends_on "node"
